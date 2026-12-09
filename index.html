@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳亮易經｜64卦線上教學平台</title>
+  <style>
+    :root {
+      --bg-paper: #FBF9F4;
+      --bg-card: #FFFFFF;
+      --bg-sub: #F3EFE6;
+      --primary: #1B365D;
+      --primary-light: #2B4C7E;
+      --accent: #B8860B;
+      --accent-soft: #F7EFD8;
+      --text-main: #222629;
+      --text-muted: #5C6470;
+      --border: #E2DDD2;
+      --success: #2E7D32;
+      --danger: #B71C1C;
+      --shadow: 0 8px 24px rgba(27, 54, 93, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #122540 100%);
+      color: #FFFFFF;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent);
+      background: rgba(184, 134, 11, 0.16);
+      color: #F4D078;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #9A7009;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* 登入區塊 */
+    .login-wrapper {
+      max-width: 440px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-card h2 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      background: #FCFBF9;
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .login-notice {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .notice-error {
+      background: #FFEBEE;
+      color: var(--danger);
+      border: 1px solid #FFCDD2;
+    }
+
+    .notice-warn {
+      background: #FFF8E1;
+      color: #8D6E00;
+      border: 1px solid #FFE082;
+    }
+
+    .notice-info {
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
+    /* 主教學區排版 */
+    .main-container {
+      max-width: 1360px;
+      margin: 20px auto;
+      padding: 0 18px 36px;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 左側播放器卡片 */
+    .player-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E2E8F0;
+    }
+
+    .video-stage iframe,
+    .video-stage #ytPlayerMount {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      text-align: center;
+      padding: 24px;
+    }
+
+    .video-placeholder h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #F4D078;
+    }
+
+    .video-placeholder p {
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .lesson-detail {
+      padding: 20px 22px;
+    }
+
+    .lesson-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-code {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .badge-cat {
+      background: var(--accent-soft);
+      color: #7A5600;
+      border: 1px solid #E6D095;
+    }
+
+    .badge-done {
+      background: #E8F5E9;
+      color: var(--success);
+      border: 1px solid #C8E6C9;
+    }
+
+    .sync-indicator {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94A3B8;
+      display: inline-block;
+    }
+
+    .dot.ok {
+      background: var(--success);
+    }
+
+    .dot.syncing {
+      background: var(--accent);
+    }
+
+    .lesson-title-main {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .progress-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-stats {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #DDD6C8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .lesson-nav-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 右側課程目錄側邊欄 */
+    .catalog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 96px);
+    }
+
+    @media (max-width: 980px) {
+      .catalog-card {
+        max-height: 640px;
+      }
+    }
+
+    .catalog-header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .catalog-summary h3 {
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .overall-stat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-controls input,
+    .filter-controls select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #FCFBF9;
+    }
+
+    .lesson-list {
+      overflow-y: auto;
+      padding: 8px;
+      flex: 1;
+    }
+
+    .lesson-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 6px;
+      background: #FFFFFF;
+    }
+
+    .lesson-item:hover {
+      background: var(--bg-sub);
+    }
+
+    .lesson-item.active {
+      background: #EEF3FA;
+      border-color: var(--primary);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .item-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .item-cat {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .item-status {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .status-done {
+      background: #E8F5E9;
+      color: var(--success);
+    }
+
+    .status-ing {
+      background: var(--accent-soft);
+      color: #8A6200;
+    }
+
+    .status-new {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .item-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 後踢前強制登出對話框 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      border-top: 5px solid var(--danger);
+    }
+
+    .modal-card h3 {
+      color: var(--danger);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    /* 全畫面讀取提示 */
+    .loading-banner {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--primary);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="brand">
+      <div class="brand-badge">易</div>
+      <div class="brand-title">
+        <h1>陳亮易經｜64卦線上教學平台</h1>
+        <p>八宮六十四卦完整體系・學員專屬雲端教室</p>
+      </div>
+    </div>
+    <div id="userBar" class="user-bar hidden">
+      <span class="user-pill" id="userInfoBadge">學員：--</span>
+      <button type="button" class="btn btn-outline-light" id="btnRefreshCatalog" title="重新同步課程與進度">同步進度</button>
+      <button type="button" class="btn btn-outline-light" id="btnLogout">登出</button>
+    </div>
+  </header>
+
+  <!-- 1. 三合一登入畫面 -->
+  <section id="loginSection" class="login-wrapper">
+    <div class="login-card">
+      <h2>學員專屬登入</h2>
+      <p class="login-subtitle">請輸入報名登記之姓名、手機與專屬密碼</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="inputName">學員姓名</label>
+          <input type="text" id="inputName" placeholder="請輸入學員姓名（例：測試學員）" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="inputPhone">手機號碼</label>
+          <input type="tel" id="inputPhone" placeholder="請輸入手機號碼（例：0912345678）" required autocomplete="tel" />
+        </div>
+        <div class="form-group">
+          <label for="inputPassword">登入密碼</label>
+          <input type="password" id="inputPassword" placeholder="請輸入登入密碼" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="width: 100%; padding: 12px;">
+          登入線上教室
+        </button>
+      </form>
+
+      <div id="loginAlert" class="login-notice hidden"></div>
+
+      <div class="notice-info login-notice">
+        • 帳號採人工審核開通制，若尚未開通請聯繫陳亮老師。<br />
+        • 單一帳號同一時間僅限一台裝置觀看，若於新裝置登入，原裝置將自動登出。
+      </div>
+    </div>
+  </section>
+
+  <!-- 自動驗證登入狀態提示 -->
+  <div id="autoAuthLoader" class="loading-banner hidden">
+    正在驗證本機登入憑證並載入 77 單元課程目錄，請稍候...
+  </div>
+
+  <!-- 2. 課程播放與目錄主畫面 -->
+  <main id="classroomSection" class="main-container hidden">
+    <!-- 左側播放器與進度區 -->
+    <section class="player-card">
+      <div class="video-stage" id="videoStage">
+        <div id="ytPlayerMount"></div>
+        <div id="videoPlaceholder" class="video-placeholder hidden">
+          <h3 id="placeholderTitle">本單元影片準備中</h3>
+          <p id="placeholderDesc">此單元尚未填入 YouTube 影片 ID，請選擇其他單元觀看。</p>
+        </div>
+      </div>
+
+      <div class="lesson-detail">
+        <div class="lesson-meta-top">
+          <div class="tag-group">
+            <span class="badge badge-code" id="curCode">--</span>
+            <span class="badge badge-cat" id="curCat">--</span>
+            <span class="badge badge-done hidden" id="curDoneBadge">已完成</span>
+          </div>
+          <div class="sync-indicator">
+            <span class="dot ok" id="syncDot"></span>
+            <span id="syncStatusText">雲端進度已同步</span>
+          </div>
+        </div>
+
+        <h2 class="lesson-title-main" id="curTitle">請從右側選擇課程單元</h2>
+
+        <div class="progress-box">
+          <div class="progress-stats" style="flex: 1; min-width: 220px;">
+            <div>
+              本單元累積觀看：<strong id="curWatchedText">00:00</strong> / <span id="curDurationText">00:00</span>
+              （<strong id="curPercentText">0%</strong>）
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="curProgressBar"></div>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-accent" id="btnManualSync">立即儲存進度</button>
+          </div>
+        </div>
+
+        <div class="lesson-nav-actions">
+          <button type="button" class="btn btn-primary" id="btnPrevLesson">← 上一單元</button>
+          <button type="button" class="btn btn-primary" id="btnNextLesson">下一單元 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側 77 單元課程目錄 -->
+    <aside class="catalog-card">
+      <div class="catalog-header">
+        <div class="catalog-summary">
+          <h3>課程目錄（共 <span id="totalLessonsCount">0</span> 單元）</h3>
+          <span class="overall-stat" id="completedSummary">已完成 0 / 0</span>
+        </div>
+        <div class="filter-controls">
+          <select id="categoryFilter">
+            <option value="ALL">全部分類單元</option>
+          </select>
+          <input type="search" id="searchInput" placeholder="搜尋卦名、單元編號或關鍵字..." />
+        </div>
+      </div>
+
+      <div class="lesson-list" id="lessonList"></div>
+    </aside>
+  </main>
+
+  <!-- 3. SESSION_KICKED 後踢前強制登出彈窗 -->
+  <div id="kickedModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>帳號已在其他裝置登入</h3>
+      <p id="kickedMessage">
+        偵測到您的帳號已在另一台裝置登入，為保障學員權益，本裝置已自動登出。若非本人操作，請聯繫陳亮老師變更密碼。
+      </p>
+      <button type="button" class="btn btn-primary" id="btnAcknowledgeKick" style="width: 100%;">
+        我知道了，返回登入頁
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 系統設定：串接陳亮易經 Google Apps Script Web App
+    // =========================================================
+    const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbxHBdfqWL-YeEybpE7cLVI0FrdTS6nfuiBH11kbdYNtN5zUnPI09sVBDXiXuXHuT1QuEw/exec';
+    const STORAGE_KEY = 'chenliang_iching_64_session_v1';
+    const LAST_LESSON_KEY = 'chenliang_iching_64_last_lesson_v1';
+    const AUTO_SYNC_INTERVAL_MS = 15000; // 每 15 秒自動回寫一次觀看秒數
+
+    // 全域狀態
+    let currentSession = null;
+    let allLessons = [];
+    let currentLessonIndex = -1;
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let pendingVideoToLoad = null;
+    let syncTimerId = null;
+    let lastReportedSec = 0;
+    let isKickedOut = false;
+
+    // DOM 參照
+    const loginSection = document.getElementById('loginSection');
+    const autoAuthLoader = document.getElementById('autoAuthLoader');
+    const classroomSection = document.getElementById('classroomSection');
+    const userBar = document.getElementById('userBar');
+    const userInfoBadge = document.getElementById('userInfoBadge');
+    const loginForm = document.getElementById('loginForm');
+    const loginAlert = document.getElementById('loginAlert');
+    const btnLoginSubmit = document.getElementById('btnLoginSubmit');
+
+    const kickedModal = document.getElementById('kickedModal');
+    const kickedMessage = document.getElementById('kickedMessage');
+    const btnAcknowledgeKick = document.getElementById('btnAcknowledgeKick');
+
+    // =========================================================
+    // JSONP 跨網域請求工具（完美相容 GAS 302 重導向與本機 file://）
+    // =========================================================
+    function callApiJsonp(params) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const query = new URLSearchParams();
+
+        Object.keys(params).forEach(key => {
+          if (params[key] !== undefined && params[key] !== null) {
+            query.append(key, String(params[key]));
+          }
+        });
+        query.append('callback', cbName);
+        query.append('_ts', String(Date.now()));
+
+        const script = document.createElement('script');
+        const timeoutId = setTimeout(() => {
+          cleanup();
+          reject(new Error('連線逾時，請檢查網路狀態後再試。'));
+        }, 18000);
+
+        function cleanup() {
+          clearTimeout(timeoutId);
+          delete window[cbName];
+          if (script.parentNode) {
+            script.parentNode.removeChild(script);
+          }
+        }
+
+        window[cbName] = function (response) {
+          cleanup();
+          resolve(response);
+        };
+
+        script.onerror = function () {
+          cleanup();
+          reject(new Error('無法連線至教學平台伺服器，請稍後再試。'));
+        };
+
+        script.src = API_BASE_URL + '?' + query.toString();
+        document.body.appendChild(script);
+      });
+    }
+
+    // =========================================================
+    // 載入 YouTube IFrame Player API
+    // =========================================================
+    (function loadYouTubeIframeApi() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      const firstScript = document.getElementsByTagName('script')[0];
+      firstScript.parentNode.insertBefore(tag, firstScript);
+    })();
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      if (pendingVideoToLoad) {
+        const { youtubeId, startSec } = pendingVideoToLoad;
+        pendingVideoToLoad = null;
+        mountOrLoadYouTubeVideo(youtubeId, startSec);
+      }
+    };
+
+    // =========================================================
+    // 啟動檢查：本機免重登驗證
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      const saved = loadSavedSession();
+      if (saved && saved.token && (saved.phone || saved.studentId)) {
+        loginSection.classList.add('hidden');
+        autoAuthLoader.classList.remove('hidden');
+
+        try {
+          const res = await callApiJsonp({
+            action: 'getCatalog',
+            phone: saved.phone || '',
+            studentId: saved.studentId || '',
+            token: saved.token
+          });
+
+          autoAuthLoader.classList.add('hidden');
+
+          if (res && res.ok) {
+            currentSession = {
+              studentId: res.student.studentId || saved.studentId,
+              name: res.student.name || saved.name,
+              phone: res.student.phone || saved.phone,
+              token: saved.token
+            };
+            saveSessionToLocal(currentSession);
+            enterClassroom(res.lessons || []);
+          } else {
+            clearSavedSession();
+            loginSection.classList.remove('hidden');
+            if (res && res.code === 'SESSION_KICKED') {
+              showLoginAlert('您的帳號已在其他裝置登入，本機登入狀態已失效，請重新登入。', 'warn');
+            } else if (res && res.message) {
+              showLoginAlert(res.message, 'warn');
+            }
+          }
+        } catch (err) {
+          autoAuthLoader.classList.add('hidden');
+          loginSection.classList.remove('hidden');
+          showLoginAlert('自動驗證失敗：' + err.message, 'error');
+        }
+      }
+    });
+
+    // =========================================================
+    // 三合一登入表單送出
+    // =========================================================
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideLoginAlert();
+
+      const name = document.getElementById('inputName').value.trim();
+      const phone = document.getElementById('inputPhone').value.trim();
+      const password = document.getElementById('inputPassword').value.trim();
+
+      if (!name || !phone || !password) {
+        showLoginAlert('請完整填寫姓名、手機號碼與密碼。', 'error');
+        return;
+      }
+
+      btnLoginSubmit.disabled = true;
+      btnLoginSubmit.textContent = '驗證中...';
+
+      try {
+        const loginRes = await callApiJsonp({
+          action: 'login',
+          name: name,
+          phone: phone,
+          password: password
+        });
+
+        if (!loginRes || !loginRes.ok) {
+          const type = (loginRes && loginRes.code === 'NOT_ACTIVATED') ? 'warn' : 'error';
+          showLoginAlert((loginRes && loginRes.message) || '登入失敗，請確認資料。', type);
+          return;
+        }
+
+        currentSession = loginRes.session;
+        saveSessionToLocal(currentSession);
+        isKickedOut = false;
+
+        btnLoginSubmit.textContent = '載入課程目錄...';
+        const catRes = await callApiJsonp({
+          action: 'getCatalog',
+          phone: currentSession.phone,
+          studentId: currentSession.studentId,
+          token: currentSession.token
+        });
+
+        if (!catRes || !catRes.ok) {
+          if (handlePotentialKick(catRes)) return;
+          showLoginAlert((catRes && catRes.message) || '讀取課程目錄失敗。', 'error');
+          return;
+        }
+
+        enterClassroom(catRes.lessons || []);
+      } catch (err) {
+        showLoginAlert(err.message, 'error');
+      } finally {
+        btnLoginSubmit.disabled = false;
+        btnLoginSubmit.textContent = '登入線上教室';
+      }
+    });
+
+    // =========================================================
+    // 進入教室與渲染 77 單元
+    // =========================================================
+    function enterClassroom(lessons) {
+      allLessons = lessons;
+      loginSection.classList.add('hidden');
+      autoAuthLoader.classList.add('hidden');
+      classroomSection.classList.remove('hidden');
+      userBar.classList.remove('hidden');
+      userInfoBadge.textContent = `學員：${currentSession.name}（${currentSession.phone}）`;
+
+      populateCategoryFilter(allLessons);
+      updateOverallSummary();
+      renderLessonList();
+
+      // 決定預設開啟單元：優先上次觀看單元，否則第一個未完成單元，否則第 1 單元
+      if (allLessons.length > 0) {
+        const lastCode = localStorage.getItem(LAST_LESSON_KEY + '_' + currentSession.phone);
+        let targetIdx = allLessons.findIndex(l => l.lessonCode === lastCode);
+        if (targetIdx === -1) {
+          targetIdx = allLessons.findIndex(l => !l.completed);
+        }
+        if (targetIdx === -1) targetIdx = 0;
+        selectLesson(targetIdx, false);
+      }
+    }
+
+    function populateCategoryFilter(lessons) {
+      const select = document.getElementById('categoryFilter');
+      const currentVal = select.value;
+      const cats = [];
+      lessons.forEach(l => {
+        if (l.category && !cats.includes(l.category)) {
+          cats.push(l.category);
+        }
+      });
+
+      select.innerHTML = '<option value="ALL">全部分類單元（' + lessons.length + ' 堂）</option>';
+      cats.forEach(cat => {
+        const count = lessons.filter(l => l.category === cat).length;
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `${cat}（${count} 堂）`;
+        select.appendChild(opt);
+      });
+
+      if (cats.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function renderLessonList() {
+      const listEl = document.getElementById('lessonList');
+      const catFilter = document.getElementById('categoryFilter').value;
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      listEl.innerHTML = '';
+
+      allLessons.forEach((lesson, idx) => {
+        if (catFilter !== 'ALL' && lesson.category !== catFilter) return;
+        if (keyword) {
+          const hay = `${lesson.lessonCode} ${lesson.category} ${lesson.title}`.toLowerCase();
+          if (!hay.includes(keyword)) return;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'lesson-item' + (idx === currentLessonIndex ? ' active' : '');
+        item.dataset.index = idx;
+
+        let statusClass = 'status-new';
+        let statusLabel = '未觀看';
+        if (lesson.completed) {
+          statusClass = 'status-done';
+          statusLabel = '已完成';
+        } else if (lesson.watchedSec > 0) {
+          statusClass = 'status-ing';
+          statusLabel = '觀看中';
+        }
+
+        const pct = lesson.durationSec > 0
+          ? Math.min(100, Math.round((lesson.watchedSec / lesson.durationSec) * 100))
+          : 0;
+
+        item.innerHTML = `
+          <div class="item-top">
+            <div>
+              <span class="item-code">${escapeHtml(lesson.lessonCode)}</span>
+              <span class="item-cat">・${escapeHtml(lesson.category || '課程')}</span>
+            </div>
+            <span class="item-status ${statusClass}">${statusLabel}</span>
+          </div>
+          <div class="item-title">${escapeHtml(lesson.title)}</div>
+          <div class="item-bottom">
+            <span>進度：${formatSeconds(lesson.watchedSec)} / ${formatSeconds(lesson.durationSec)}</span>
+            <span>${pct}%</span>
+          </div>
+        `;
+
+        item.addEventListener('click', () => {
+          selectLesson(idx, true);
+        });
+
+        listEl.appendChild(item);
+      });
+    }
+
+    // =========================================================
+    // 切換單元與播放控制
+    // =========================================================
+    async function selectLesson(index, autoPlay) {
+      if (index < 0 || index >= allLessons.length) return;
+
+      // 切換前先同步上一單元目前播放秒數
+      if (currentLessonIndex !== -1 && currentLessonIndex !== index) {
+        await syncCurrentPlayerProgress(false);
+      }
+
+      stopAutoSyncTimer();
+      currentLessonIndex = index;
+      const lesson = allLessons[index];
+
+      if (currentSession) {
+        localStorage.setItem(LAST_LESSON_KEY + '_' + currentSession.phone, lesson.lessonCode);
+      }
+
+      // 更新左側資訊 UI
+      document.getElementById('curCode').textContent = lesson.lessonCode;
+      document.getElementById('curCat').textContent = lesson.category || '易經課程';
+      document.getElementById('curTitle').textContent = `${lesson.lessonCode} ${lesson.title}`;
+      updateLessonProgressUI(lesson);
+      renderLessonList();
+
+      // 捲動目錄讓當前單元可見
+      const activeItem = document.querySelector(`.lesson-item[data-index="${index}"]`);
+      if (activeItem) {
+        activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      // 處理影片載入（若已完播超過 95%，從頭開始播；否則從上次觀看秒數續播）
+      const startSec = (lesson.durationSec > 0 && lesson.watchedSec >= lesson.durationSec * 0.95)
+        ? 0
+        : Math.max(0, lesson.watchedSec - 3);
+      lastReportedSec = lesson.watchedSec;
+
+      const mountEl = document.getElementById('ytPlayerMount');
+      const placeholderEl = document.getElementById('videoPlaceholder');
+
+      if (!lesson.youtubeId) {
+        if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+          ytPlayer.stopVideo();
+        }
+        mountEl.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+        document.getElementById('placeholderTitle').textContent = `${lesson.lessonCode} ${lesson.title}`;
+        document.getElementById('placeholderDesc').textContent = '此單元尚未設定 YouTube 影片 ID，請先選擇其他單元。';
+        return;
+      }
+
+      placeholderEl.classList.add('hidden');
+      mountEl.classList.remove('hidden');
+
+      if (ytApiReady) {
+        mountOrLoadYouTubeVideo(lesson.youtubeId, startSec, autoPlay);
+      } else {
+        pendingVideoToLoad = { youtubeId: lesson.youtubeId, startSec: startSec };
+      }
+    }
+
+    function mountOrLoadYouTubeVideo(youtubeId, startSec, autoPlay = false) {
+      if (!ytPlayer) {
+        ytPlayer = new YT.Player('ytPlayerMount', {
+          videoId: youtubeId,
+          playerVars: {
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            start: Math.floor(startSec || 0)
+          },
+          events: {
+            onReady: function (event) {
+              if (autoPlay) {
+                event.target.playVideo();
+              }
+            },
+            onStateChange: onPlayerStateChange
+          }
+        });
+      } else {
+        if (autoPlay) {
+          ytPlayer.loadVideoById({
+            videoId: youtubeId,
+            startSeconds: Math.floor(startSec || 0)
+          });
+        } else {
+          ytPlayer.cueVideoById({
+            videoId: youtubeId,
+            startSeconds: Math.floor(startSec || 0)
+          });
+        }
+      }
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        startAutoSyncTimer();
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        stopAutoSyncTimer();
+        syncCurrentPlayerProgress(false);
+      } else if (event.data === YT.PlayerState.ENDED) {
+        stopAutoSyncTimer();
+        const lesson = allLessons[currentLessonIndex];
+        const fullSec = lesson && lesson.durationSec > 0
+          ? lesson.durationSec
+          : Math.floor(ytPlayer.getDuration() || 0);
+        sendProgressUpdate(lesson.lessonCode, fullSec, true);
+      }
+    }
+
+    // =========================================================
+    // 觀看秒數回寫與後踢前偵測
+    // =========================================================
+    function startAutoSyncTimer() {
+      stopAutoSyncTimer();
+      syncTimerId = setInterval(() => {
+        syncCurrentPlayerProgress(false);
+      }, AUTO_SYNC_INTERVAL_MS);
+    }
+
+    function stopAutoSyncTimer() {
+      if (syncTimerId) {
+        clearInterval(syncTimerId);
+        syncTimerId = null;
+      }
+    }
+
+    async function syncCurrentPlayerProgress(forceNotify) {
+      if (isKickedOut || !currentSession || currentLessonIndex === -1) return;
+      const lesson = allLessons[currentLessonIndex];
+      if (!lesson) return;
+
+      let currentSec = lesson.watchedSec;
+      if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+        const t = Math.floor(ytPlayer.getCurrentTime() || 0);
+        if (t > currentSec) {
+          currentSec = t;
+        }
+      }
+
+      // 若未強制同步且秒數沒有前進，僅做輕量 session 檢查或略過
+      if (!forceNotify && currentSec <= lastReportedSec) {
+        return;
+      }
+
+      await sendProgressUpdate(lesson.lessonCode, currentSec, forceNotify);
+    }
+
+    async function sendProgressUpdate(lessonCode, watchedSec, showFeedback) {
+      if (isKickedOut || !currentSession) return;
+
+      setSyncIndicator('syncing', '正在同步進度至雲端...');
+
+      try {
+        const res = await callApiJsonp({
+          action: 'saveProgress',
+          phone: currentSession.phone,
+          studentId: currentSession.studentId,
+          token: currentSession.token,
+          lessonCode: lessonCode,
+          watchedSec: Math.floor(watchedSec)
+        });
+
+        if (!res || !res.ok) {
+          if (handlePotentialKick(res)) return;
+          setSyncIndicator('error', (res && res.message) || '同步失敗');
+          return;
+        }
+
+        const p = res.progress;
+        lastReportedSec = p.watchedSec;
+
+        // 更新本地快取資料
+        const target = allLessons.find(l => l.lessonCode === lessonCode);
+        if (target) {
+          target.watchedSec = p.watchedSec;
+          target.completed = p.completed;
+          if (currentLessonIndex !== -1 && allLessons[currentLessonIndex].lessonCode === lessonCode) {
+            updateLessonProgressUI(target);
+          }
+        }
+
+        updateOverallSummary();
+        renderLessonList();
+        setSyncIndicator('ok', showFeedback ? '已手動儲存最新進度' : '雲端進度已同步');
+      } catch (err) {
+        setSyncIndicator('error', '網路不穩，稍後重試');
+      }
+    }
+
+    function handlePotentialKick(res) {
+      if (res && (res.code === 'SESSION_KICKED' || res.kicked === true)) {
+        triggerSessionKicked(res.message);
+        return true;
+      }
+      return false;
+    }
+
+    function triggerSessionKicked(msg) {
+      if (isKickedOut) return;
+      isKickedOut = true;
+      stopAutoSyncTimer();
+
+      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try { ytPlayer.pauseVideo(); } catch (e) {}
+      }
+
+      clearSavedSession();
+      currentSession = null;
+      kickedMessage.textContent = msg || '您的帳號已在其他裝置登入，本裝置已自動登出。';
+      kickedModal.classList.remove('hidden');
+    }
+
+    btnAcknowledgeKick.addEventListener('click', () => {
+      kickedModal.classList.add('hidden');
+      classroomSection.classList.add('hidden');
+      userBar.classList.add('hidden');
+      loginSection.classList.remove('hidden');
+      showLoginAlert('您已因其他裝置登入而自動登出，如需繼續觀看請重新登入。', 'warn');
+    });
+
+    // =========================================================
+    // 頁面按鈕與篩選事件
+    // =========================================================
+    document.getElementById('categoryFilter').addEventListener('change', renderLessonList);
+    document.getElementById('searchInput').addEventListener('input', renderLessonList);
+
+    document.getElementById('btnPrevLesson').addEventListener('click', () => {
+      if (currentLessonIndex > 0) {
+        selectLesson(currentLessonIndex - 1, true);
+      }
+    });
+
+    document.getElementById('btnNextLesson').addEventListener('click', () => {
+      if (currentLessonIndex < allLessons.length - 1) {
+        selectLesson(currentLessonIndex + 1, true);
+      }
+    });
+
+    document.getElementById('btnManualSync').addEventListener('click', () => {
+      syncCurrentPlayerProgress(true);
+    });
+
+    document.getElementById('btnRefreshCatalog').addEventListener('click', async () => {
+      if (!currentSession) return;
+      setSyncIndicator('syncing', '正在重新載入目錄...');
+      try {
+        const res = await callApiJsonp({
+          action: 'getCatalog',
+          phone: currentSession.phone,
+          studentId: currentSession.studentId,
+          token: currentSession.token
+        });
+        if (!res || !res.ok) {
+          if (handlePotentialKick(res)) return;
+          setSyncIndicator('error', res.message || '重新載入失敗');
+          return;
+        }
+        allLessons = res.lessons || [];
+        updateOverallSummary();
+        renderLessonList();
+        if (currentLessonIndex !== -1 && allLessons[currentLessonIndex]) {
+          updateLessonProgressUI(allLessons[currentLessonIndex]);
+        }
+        setSyncIndicator('ok', '目錄與進度已更新');
+      } catch (err) {
+        setSyncIndicator('error', err.message);
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      stopAutoSyncTimer();
+      const s = currentSession;
+      clearSavedSession();
+      currentSession = null;
+
+      if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+        try { ytPlayer.stopVideo(); } catch (e) {}
+      }
+
+      classroomSection.classList.add('hidden');
+      userBar.classList.add('hidden');
+      loginSection.classList.remove('hidden');
+      showLoginAlert('您已安全登出。', 'info');
+
+      if (s && s.token) {
+        callApiJsonp({
+          action: 'logout',
+          phone: s.phone,
+          studentId: s.studentId,
+          token: s.token
+        }).catch(() => {});
+      }
+    });
+
+    // 關閉分頁前盡力回寫一次進度
+    window.addEventListener('beforeunload', () => {
+      if (!isKickedOut && currentSession && currentLessonIndex !== -1 && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+        const lesson = allLessons[currentLessonIndex];
+        const t = Math.floor(ytPlayer.getCurrentTime() || 0);
+        if (lesson && t > lastReportedSec) {
+          const q = new URLSearchParams({
+            action: 'saveProgress',
+            phone: currentSession.phone,
+            studentId: currentSession.studentId,
+            token: currentSession.token,
+            lessonCode: lesson.lessonCode,
+            watchedSec: String(t)
+          });
+          navigator.sendBeacon(API_BASE_URL + '?' + q.toString());
+        }
+      }
+    });
+
+    // =========================================================
+    // 輔助函式
+    // =========================================================
+    function updateLessonProgressUI(lesson) {
+      const watched = lesson.watchedSec || 0;
+      const total = lesson.durationSec || 0;
+      const pct = total > 0 ? Math.min(100, Math.round((watched / total) * 100)) : 0;
+
+      document.getElementById('curWatchedText').textContent = formatSeconds(watched);
+      document.getElementById('curDurationText').textContent = formatSeconds(total);
+      document.getElementById('curPercentText').textContent = pct + '%';
+      document.getElementById('curProgressBar').style.width = pct + '%';
+
+      const doneBadge = document.getElementById('curDoneBadge');
+      if (lesson.completed) {
+        doneBadge.classList.remove('hidden');
+      } else {
+        doneBadge.classList.add('hidden');
+      }
+    }
+
+    function updateOverallSummary() {
+      const total = allLessons.length;
+      const done = allLessons.filter(l => l.completed).length;
+      document.getElementById('totalLessonsCount').textContent = total;
+      document.getElementById('completedSummary').textContent = `已完成 ${done} / ${total}`;
+    }
+
+    function setSyncIndicator(state, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncStatusText');
+      dot.className = 'dot ' + (state === 'ok' ? 'ok' : state === 'syncing' ? 'syncing' : '');
+      label.textContent = text;
+    }
+
+    function showLoginAlert(msg, type) {
+      loginAlert.textContent = msg;
+      loginAlert.className = 'login-notice ' + (
+        type === 'error' ? 'notice-error' :
+        type === 'warn' ? 'notice-warn' : 'notice-info'
+      );
+      loginAlert.classList.remove('hidden');
+    }
+
+    function hideLoginAlert() {
+      loginAlert.classList.add('hidden');
+    }
+
+    function saveSessionToLocal(session) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    }
+
+    function loadSavedSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedSession() {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function formatSeconds(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
